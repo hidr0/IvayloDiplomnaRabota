@@ -1,0 +1,25 @@
+[Unit]
+Description=ESP TCP Server
+After=network-online.target
+Wants=network-online.target
+Requires=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/esp-tcp-server
+Restart=on-failure
+RestartSec=5
+
+EnvironmentFile=/etc/esp-tcp-server/server.conf
+
+StandardOutput=journal
+StandardError=journal
+
+PrivateNetwork=no
+
+ProtectSystem=full
+ProtectHome=read-only
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target
